@@ -214,7 +214,7 @@ impl Unit{
 
         self.nn.get_variables(self.cart.cartx, self.cart.velocity, self.pole.angle, self.pole.angle_velocity);
         self.nn.normalize_values();
-        self.cart.force = self.nn.calculate_action().clone() * -3000.0;
+        self.cart.force = self.nn.calculate_action().clone() * 3000.0;
 
         self.calculate_phisics();
         self.score.check_situation(&mut self.cart, &mut self.pole);

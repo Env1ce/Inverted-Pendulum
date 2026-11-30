@@ -77,8 +77,21 @@ impl SSEI_sys{
 
 
 }
+pub(crate) struct Statistic{
+    balance_steps : usize,
+    max_balance_steps : usize,
+    total_balance_steps : usize
+}
+impl Statistic{
+    pub(crate)fn new() -> Self{
+        Self { balance_steps: 0, max_balance_steps: 0, total_balance_steps: 0 }
+    }
+}
+
+
 pub(crate) struct ScoreSystem{
     pub(crate) score : f64,
+    statistic : Statistic,
     SSEI  : SSEI_sys,
 }
 impl ScoreSystem{
@@ -125,7 +138,7 @@ impl ScoreSystem{
             self.SSEI.reward_timer = 0;
         }
         if cart.cartx < -200.0 || cart.cartx > 1900.0{
-            self.score = 0.0;
+            self.score -= 0.5;
         }
         
     }

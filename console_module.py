@@ -9,6 +9,7 @@ class DeveloperConsole:
         self.pause_com = multiprocessing.Value("b" , False)
         self.continue_com = multiprocessing.Value("b" , True)
         self.camerastep_com = multiprocessing.Value("b" , False)
+        self.showbest = multiprocessing.Value("b" , False)
         self.population = 10000
         self.render_range = multiprocessing.Array("i", [0, 100])
         self.brandnewsim = multiprocessing.Value("b" , False)
@@ -68,7 +69,10 @@ class DeveloperConsole:
                             sectry = int(sectry)
                         except:
                             print("StepError: cameranext x <-- set num here. try again")
-            
+            elif "show"in inp.split():
+                if "--best" in inp.split():
+                    self.showbest.value = True
+                    
             elif "set" in inp.split():
                 if "--render" in inp.split():
                     if not self.startsimulation.value:
