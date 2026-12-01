@@ -1,5 +1,6 @@
 use serde::Serialize;
 use serde::Deserialize;
+
 use crate::{Cart, Pole , World};
 use std::fs;
 #[derive(Serialize)]
@@ -77,6 +78,7 @@ impl SSEI_sys{
 
 
 }
+#[derive(Serialize)]
 pub(crate) struct Statistic{
     balance_steps : usize,
     max_balance_steps : usize,
@@ -86,6 +88,13 @@ impl Statistic{
     pub(crate)fn new() -> Self{
         Self { balance_steps: 0, max_balance_steps: 0, total_balance_steps: 0 }
     }
+/*
+    pub(crate) fn update()
+    pub(crate)fn save_statistic_json(){
+        data
+
+    }
+ */
 }
 
 
@@ -106,6 +115,7 @@ impl ScoreSystem{
 
         Self { 
             score: 0.0, 
+            statistic : Statistic::new(),
             SSEI: settings,
          }
     }
