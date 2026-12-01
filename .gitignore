@@ -17,3 +17,9 @@ Thumbs.db
 Desktop.ini
 .vs/
 rust_test/target/
+.venv/
+__pycache__/
+*.pyc
+training_results.csv
+training_graphs.png
+training_data.tmp
