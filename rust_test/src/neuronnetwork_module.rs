@@ -31,7 +31,7 @@ impl Neuron{
         }
     
     }
-    fn calculate_vector(&mut self , incoming_data : Vec<f64>) -> f64{
+    fn calculate_vector(&mut self , incoming_data: &[f64]) -> f64{
         
         if incoming_data.len() != self.weights_list.len(){
             panic!("Incoming data number does not match weight's number.")
@@ -82,11 +82,11 @@ impl Layer{
         }
     }
 
-    fn calculate_z(&mut self , layer_data : Vec<f64>) -> Vec<f64>{
+    fn calculate_z(&mut self , layer_data : &[f64]) -> Vec<f64>{
         
         let mut results: Vec<f64> = Vec::new();
         for neuron in self.layer.iter_mut() {
-            let neuron_copy = neuron.calculate_vector(layer_data.clone());
+            let neuron_copy = neuron.calculate_vector(layer_data);
             results.push(neuron_copy);
         }
         return results;
@@ -100,9 +100,9 @@ pub(crate) struct NeuronNetwork{
     angle          : f64,
     angle_velocity : f64,
     // Setting neuron weights
-    layer : Layer,
-
-    pend_data : Vec<f64>,
+    perceptron : Vec<Layer>,
+    network_data : Vec<(Vec<Vec<f64>> , Vec<f64>)>,
+    incoming_data : Vec<f64>,
 
 }
 impl NeuronNetwork{
@@ -114,13 +114,21 @@ impl NeuronNetwork{
             cart_velocity : 0.0,
             angle : 0.0,
             angle_velocity : 0.0,
-            layer : Layer::new(),
-            pend_data : Vec::new()
+            perceptron : Vec::new(),
+            network_data : Vec::new(),
+            incoming_data : Vec::new()
         }
     }
-    pub (crate)fn init_network(&mut self , weights : Vec<Vec<f64>> , bias : Vec<f64>){
-        self.layer.set_layer_weights(weights);
-        self.layer.fill_layer(4 , bias);
+    pub (crate)fn init_network(&mut self , network_data : Vec<(Vec<Vec<f64>> , Vec<f64>)>){
+        self.perceptron.clear();
+        self.network_data.clear();
+        self.network_data = network_data.clone();
+        for (weights , bias) in network_data{
+            let mut layer = Layer::new();
+            layer.set_layer_weights(weights);
+            layer.fill_layer(bias.len() as i32, bias);
+            self.perceptron.push(layer);
+        }
 
     }
 
@@ -137,28 +145,24 @@ impl NeuronNetwork{
         self.angle_velocity = self.angle_velocity/10.0;
     }
     pub (crate)fn set_data_vector(&mut self){
-        self.pend_data.clear();
-        self.pend_data.push(self.cartx);
-        self.pend_data.push(self.cart_velocity);
-        self.pend_data.push(self.angle);
-        self.pend_data.push(self.angle_velocity);
+        self.incoming_data.clear();
+        self.incoming_data.push(self.cartx);
+        self.incoming_data.push(self.cart_velocity);
+        self.incoming_data.push(self.angle);
+        self.incoming_data.push(self.angle_velocity);
 
     }
     pub (crate)fn calculate_action(&mut self) ->f64{
         self.set_data_vector();
-        let vector = self.layer.calculate_z(self.pend_data.clone());
-        let result = vector.iter().sum::<f64>()/(vector.iter().len() as f64);
-        return result;
-
-    }
-    pub(crate)fn return_weights (&self) -> Vec<Vec<f64>>{
-        return self.layer.weights.clone();
-    }
-    pub(crate)fn return_bias (&self) -> Vec<f64>{
-        let mut bias_list = Vec::new();
-        for neuron in self.layer.layer.iter().clone(){
-            bias_list.push(neuron.b);
+        let mut data = self.incoming_data.clone();
+        for layer in self.perceptron.iter_mut(){
+            data = layer.calculate_z(&data);
         }
-        return bias_list;
+        return data[0];
     }
+    pub(crate)fn return_network_data (&self) -> Vec<(Vec<Vec<f64>>, Vec<f64>)>{
+
+        return self.network_data.clone();
+    }
+
 }
