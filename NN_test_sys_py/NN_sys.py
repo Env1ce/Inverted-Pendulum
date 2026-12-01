@@ -1,4 +1,6 @@
 import math
+
+
 class Neuron:
     def __init__(self , weights , bias):
         self.weights = weights
@@ -37,6 +39,7 @@ class Layer:
         for neuron in self.layer:
             self.layer_outdata.append(neuron.Calculate(data))
         return self.layer_outdata
+    
 class NerualNetwork:
     def __init__(self , nerual_network):
         self.percptron = []

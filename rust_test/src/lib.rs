@@ -257,7 +257,7 @@ impl Simulation{
 
         let unit = best_unit.expect("Generation is empty");
 
-        return (unit.nn.return_weights(), unit.nn.return_bias());
+        return (unit.nn.return_network_data());
 
         
     }
