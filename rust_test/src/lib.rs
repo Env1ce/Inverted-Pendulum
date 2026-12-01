@@ -1,3 +1,5 @@
+mod training_stats;
+use training_stats::GenerationStats;
 use pyo3::types::tuple;
 use rand::RngExt;
 use rand::rngs::SmallRng;
@@ -289,6 +291,69 @@ impl Simulation{
             self.units.push(unit);
         }
     }
+
+    pub(crate) fn get_generation_stats(
+        &self,
+        generation: u64,
+    ) -> PyResult<String> {
+        if self.units.is_empty() {
+            return Err(
+                pyo3::exceptions::PyValueError::new_err(
+                    "Generation is empty"
+                )
+            );
+        }
+
+        let mut best_score = f64::NEG_INFINITY;
+        let mut total_score = 0.0;
+        let mut best_unit_index = 0;
+        let mut max_balance_steps = 0;
+        let mut total_balance_steps = 0;
+
+        for (index, unit) in self.units.iter().enumerate() {
+            let score = unit.score.score;
+
+            if !score.is_finite() {
+                return Err(
+                    pyo3::exceptions::PyValueError::new_err(
+                        "Invalid unit score"
+                    )
+                );
+            }
+
+            total_score += score;
+
+            if score > best_score {
+                best_score = score;
+                best_unit_index = index;
+            }
+
+            let (max_steps, total_steps) =
+                unit.score.get_statistics();
+
+            max_balance_steps =
+                max_balance_steps.max(max_steps);
+
+            total_balance_steps += total_steps;
+        }
+
+        let stats = GenerationStats {
+            generation,
+            best_score,
+            average_score: total_score / self.units.len() as f64,
+            best_unit_index,
+            max_balance_steps: max_balance_steps as u64,
+            total_balance_steps: total_balance_steps as u64,
+        };
+
+        serde_json::to_string(&stats).map_err(|error|
+            pyo3::exceptions::PyValueError::new_err(
+                error.to_string()
+            )
+        )
+    }
+
+
     pub(crate)fn reset_simulation(&mut self) -> (Vec<Vec<f64>>, Vec<f64>){
         let best_unit =self.find_best_unit();
         for unit in self.units.iter_mut(){

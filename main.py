@@ -13,6 +13,7 @@ import time
 import rust_module
 from rust_module import Simulation
 from render_module import Render
+from training_logger import save_generation
 if __name__ == "__main__":
     devcon = DeveloperConsole()
     p = multiprocessing.Process(target=devcon.ShowConsole)
@@ -128,6 +129,7 @@ if __name__ == "__main__":
 
             
         if steps > 18000:
+            save_generation(simulation, gens_created + 1)
             steps = 0
             slg.SaveGen(*simulation.reset_simulation())
             lastgen = slg.LoadLastGen()
