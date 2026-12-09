@@ -14,7 +14,9 @@ class DeveloperConsole:
         self.render_range = multiprocessing.Array("i", [0, 100])
         self.brandnewsim = multiprocessing.Value("b" , False)
         self.render = multiprocessing.Value("b" , True)
-        
+        self.get_fps = multiprocessing.Value("b" , False)
+        self.showfps_cur_fps = multiprocessing.Value("i" , 0)
+        self.showfps = multiprocessing.Value("b" , False)
         self.HelpTextPATH = "hf/help_console.txt"
 
     def ShowConsole(self):
@@ -70,10 +72,17 @@ class DeveloperConsole:
                             sectry = int(sectry)
                         except:
                             print("StepError: cameranext x <-- set num here. try again")
+            elif "get" in inp.split():
+                if "--fps" in inp.split():
+                    self.get_fps.value = True
             elif "show"in inp.split():
                 if "--best" in inp.split():
                     self.showbest.value = True
+                elif "--fps" in inp.split():
                     
+                    print(self.showfps_cur_fps.value)
+                else:
+                    print("show --None <-- show must have argument")
             elif "set" in inp.split():
                 if "--render" in inp.split():
                     if not self.startsimulation.value:

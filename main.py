@@ -33,6 +33,7 @@ if __name__ == "__main__":
     # Setting up screen
     if devcon.render.value:
         screen = glfw.create_window(1700 , 900,  "Inverted Pendulum" , None , None)
+        
         glfw.set_window_pos(screen , 100,100) 
         glfw.make_context_current(screen)
         glViewport(0 , 0 , 1700 , 900)
@@ -100,6 +101,8 @@ if __name__ == "__main__":
         simulation.create_simulation(units_quantity ,lg["weights"] , lg["bias"] , 180)
     if devcon.brandnewsim.value:
         CreateRandomSimulation()
+        print("Creating")
+        devcon.brandnewsim.value = False
     else:
         LoadLastSimulation()
     buffer = np.zeros((units_quantity, 3), dtype=np.float64)
@@ -137,9 +140,14 @@ if __name__ == "__main__":
             devcon.brandnewsim.value = False
         # Timer update
         if devcon.render.value:
-            frame_counter = pygame.time.get_ticks()
 
-            
+            frame_counter = pygame.time.get_ticks()
+        if devcon.get_fps.value:
+            devcon.get_fps.value = False
+            devcon.showfps_cur_fps = clock.get_fps()
+
+
+        print(clock.get_fps())
         if steps > 18000:
             save_generation(simulation, gens_created + 1)
             steps = 0
