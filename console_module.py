@@ -11,11 +11,15 @@ class DeveloperConsole:
         self.camerastep_com = multiprocessing.Value("b" , False)
         self.showbest = multiprocessing.Value("b" , False)
         self.population = 10000
-        self.render_range = multiprocessing.Array("i", [0, 100])
+        self.savegen = multiprocessing.Value("b" , False)
         self.brandnewsim = multiprocessing.Value("b" , False)
+
+        self.render_range = multiprocessing.Array("i", [0, 100])
         self.render = multiprocessing.Value("b" , True)
+
+
         self.get_fps = multiprocessing.Value("b" , False)
-        self.showfps_cur_fps = multiprocessing.Value("i" , 0)
+        self.showfps_cur_fps = multiprocessing.Value("f" , 0)
         self.showfps = multiprocessing.Value("b" , False)
         self.HelpTextPATH = "hf/help_console.txt"
 
@@ -72,6 +76,8 @@ class DeveloperConsole:
                             sectry = int(sectry)
                         except:
                             print("StepError: cameranext x <-- set num here. try again")
+            elif "savegen" in inp.split():
+                self.savegen.value = True
             elif "get" in inp.split():
                 if "--fps" in inp.split():
                     self.get_fps.value = True

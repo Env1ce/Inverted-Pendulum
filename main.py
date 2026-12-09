@@ -142,13 +142,15 @@ if __name__ == "__main__":
         if devcon.render.value:
 
             frame_counter = pygame.time.get_ticks()
+            clock.tick()
         if devcon.get_fps.value:
             devcon.get_fps.value = False
-            devcon.showfps_cur_fps = clock.get_fps()
+            devcon.showfps_cur_fps.value = clock.get_fps()
 
 
-        print(clock.get_fps())
-        if steps > 18000:
+
+        if steps > 18000 or devcon.savegen.value:
+            devcon.savegen.value = False
             save_generation(simulation, gens_created + 1)
             steps = 0
             slg.SaveGen(*simulation.reset_simulation())

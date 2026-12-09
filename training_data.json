@@ -1,1 +1,10 @@
-[]
+[
+    {
+        "generation": 1,
+        "best_score": 0.0,
+        "average_score": 0.0,
+        "best_unit_index": 0,
+        "max_balance_steps": 0,
+        "total_balance_steps": 0
+    }
+]

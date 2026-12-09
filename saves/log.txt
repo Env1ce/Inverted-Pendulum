@@ -23806,3 +23806,30 @@ On 2026-12-09 ; In 17:09:01; Loaded generation name in NoneManualMode
 On 2026-12-09 ; In 17:09:01; Loaded last generation file in NoneManualMode
 On 2026-12-09 ; In 17:09:01; Loaded last generation file was successful in NoneManualMode
 On 2026-12-09 ; In 17:09:01; Loading last generation file was FULL successful
+
+
+
+On 2026-12-09 ; In 17:44:37; Loaded generation name in NoneManualMode
+On 2026-12-09 ; In 17:44:37; Loaded last generation file in NoneManualMode
+On 2026-12-09 ; In 17:44:37; Loaded last generation file was successful in NoneManualMode
+On 2026-12-09 ; In 17:44:37; Loading last generation file was FULL successful
+On 2026-12-09 ; In 17:44:37; Prepearing gen index...
+On 2026-12-09 ; In 17:44:37; Prepearing gen index was successful
+On 2026-12-09 ; In 17:44:37; Prepearing new gen data...
+On 2026-12-09 ; In 17:44:37; Prepearing new gen data was successful
+On 2026-12-09 ; In 17:44:37; Creating new gen data file...
+On 2026-12-09 ; In 17:44:37; Creating new gen data file was successful
+On 2026-12-09 ; In 17:44:37; Prepearing to save new gen data file...
+On 2026-12-09 ; In 17:44:37; Finished to save new gen data
+On 2026-12-09 ; In 17:44:37; New gen data file was successful closed
+On 2026-12-09 ; In 17:44:37; Prepearing to change lastgen.lg...
+On 2026-12-09 ; In 17:44:37; Changing was successful.
+On 2026-12-09 ; In 17:44:37; Prepearing to change lastgen.lg second time...
+On 2026-12-09 ; In 17:44:37; Changing was successful.
+
+
+
+On 2026-12-09 ; In 17:44:37; Loaded generation name in NoneManualMode
+On 2026-12-09 ; In 17:44:37; Loaded last generation file in NoneManualMode
+On 2026-12-09 ; In 17:44:37; Loaded last generation file was successful in NoneManualMode
+On 2026-12-09 ; In 17:44:37; Loading last generation file was FULL successful
