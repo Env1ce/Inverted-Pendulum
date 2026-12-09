@@ -217,7 +217,7 @@ def save_png(event):
         print("No data to save")
         return
 
-    png_path = path.parent / "training_graphs.png"
+    png_path = path.parent/ "stat_file_save" / "training_graphs.png"
     fig.savefig(png_path, dpi=200)
     print("PNG saved:", png_path)
 

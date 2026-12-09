@@ -83,7 +83,7 @@ if __name__ == "__main__":
             for neuron_ in range(neurons):
                 weights = []
                 for inputs_ in range(inputs):
-                    weights.append(random.uniform(-10.0 , 10.0))
+                    weights.append(random.uniform(-3.0 , 3.0))
                 bias.append(random.uniform(-1.0 , 1.0))
                 layer.append(weights)
             weights_box.append(layer)

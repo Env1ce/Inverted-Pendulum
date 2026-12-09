@@ -87,6 +87,8 @@ class DeveloperConsole:
                 elif "--fps" in inp.split():
                     
                     print(self.showfps_cur_fps.value)
+                elif "--statistics" in inp.split():
+                    os.system("python training_analyzer.py")
                 else:
                     print("show --None <-- show must have argument")
             elif "set" in inp.split():
