@@ -151,23 +151,17 @@ impl NeuronNetwork{
 
         self.angle_velocity = angle_velocity;*/
     }
-    pub(crate) fn normalize_values(&mut self){
-        self.cartx = (self.cartx - 750.0)/750.0;
-        self.cart_velocity = self.cart_velocity/300.0;
-        self.angle_velocity = self.angle_velocity/10.0;
-    }
+
     pub (crate)fn set_data_vector(&mut self){
         self.incoming_data = self.data_var.clone();
-
-
     }
-    pub (crate)fn calculate_action(&mut self) ->f64{
+    pub (crate)fn calculate_action(&mut self) ->Vec<f64>{
         self.set_data_vector();
         let mut data = self.incoming_data.clone();
         for layer in self.perceptron.iter_mut(){
             data = layer.calculate_z(&data);
         }
-        return data[0];
+        return data;
     }
     pub(crate) fn return_network_data(&self) -> (Vec<Vec<Vec<f64>>>, Vec<Vec<f64>>){
 
