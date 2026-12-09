@@ -1,18 +1,10 @@
 [
     {
         "generation": 1,
-        "best_score": 383.3691245137132,
-        "average_score": -8025.474962700298,
-        "best_unit_index": 9735,
-        "max_balance_steps": 141,
-        "total_balance_steps": 19491
-    },
-    {
-        "generation": 2,
-        "best_score": 573.0708190174095,
-        "average_score": -5727.1448449241225,
-        "best_unit_index": 3265,
-        "max_balance_steps": 3076,
-        "total_balance_steps": 859656
+        "best_score": 4256.494824877699,
+        "average_score": -8012.602378098364,
+        "best_unit_index": 9164,
+        "max_balance_steps": 16599,
+        "total_balance_steps": 1965572
     }
 ]

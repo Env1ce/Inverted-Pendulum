@@ -1,4 +1,4 @@
-
+use rand::RngExt;
 use serde::Serialize;
 use serde::Deserialize;
 use crate::{Cart, Pole, World};
@@ -65,6 +65,7 @@ impl Statistic {
 
 pub(crate) struct ScoreSystem {
     pub(crate) score: f64,
+    perfect_condit  : i32,
     statistic: Statistic,
     SSEI: SSEI_sys,
 }
@@ -79,6 +80,7 @@ impl ScoreSystem {
 
         Self {
             score: 0.0,
+            perfect_condit : 0,
             statistic: Statistic::new(),
             SSEI: settings,
         }
@@ -91,30 +93,32 @@ impl ScoreSystem {
     ) {
         pole.normalize_values();
 
-        self.SSEI.stopping_delta =
-            pole.angle_velocity.abs()
-            - self.SSEI.old_pole_speed.abs();
+        self.SSEI.stopping_delta = pole.angle_velocity.abs() - self.SSEI.old_pole_speed.abs();
 
         self.SSEI.old_pole_speed = pole.angle_velocity;
 
-        if pole.radians_normal > -0.1
-            && pole.radians_normal < 0.1
-        {
+        if pole.radians_normal > -0.1 && pole.radians_normal < 0.1 {
+            if pole.radians_normal == 0.0{
+                self.perfect_condit += 1;
+                if self.perfect_condit >= 100{
+                    pole.angle += rand::rng()
+                        .random_range(-0.1_f64..=0.1_f64)
+                        .to_radians();
+
+                    self.perfect_condit = 0;
+                }
+            }
             self.statistic.balance_steps += 1;
             self.statistic.total_balance_steps += 1;
 
-            self.statistic.max_balance_steps = self.statistic
-                .max_balance_steps
-                .max(self.statistic.balance_steps);
+            self.statistic.max_balance_steps = self.statistic.max_balance_steps.max(self.statistic.balance_steps);
 
             if self.SSEI.reward_timer > 10 {
                 let angle = pole.radians_normal * 180.0;
 
                 self.SSEI.by_balance = true;
 
-                self.SSEI.by_degrees_bonus =
-                    self.SSEI.by_degrees_reward
-                    + 1.0 - angle.abs() / 100.0;
+                self.SSEI.by_degrees_bonus = self.SSEI.by_degrees_reward + 1.0 - angle.abs() / 100.0;
 
                 if self.SSEI.stopping_delta < 0.0 {
                     self.SSEI.by_stopping = true;
@@ -124,7 +128,8 @@ impl ScoreSystem {
             } else {
                 self.SSEI.reward_timer += 1;
             }
-        } else {
+        } 
+        else {
             self.SSEI.reward_timer = 0;
             self.statistic.balance_steps = 0;
         }

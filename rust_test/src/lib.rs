@@ -124,7 +124,7 @@ impl Pole {
 
         self.weight_mass    =      5.0;
 
-        self.length         =  145.0;
+        self.length         =  300.0;
 
         self.angle          =  5.0_f64.to_radians();
         self.angle_velocity =    0.0;

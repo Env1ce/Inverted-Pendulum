@@ -94,13 +94,14 @@ impl Layer{
 }
 pub(crate) struct NeuronNetwork{
     // Setting collectable variables
-    cartx          : f64,
+    data_var       : Vec<f64>,
+    /*cartx          : f64,
     cart_velocity  : f64,
 
 
     sin            : f64,
     cos            : f64,
-    angle_velocity : f64,
+    angle_velocity : f64,*/
     // Setting neuron weights
     perceptron : Vec<Layer>,
     network_data : Vec<(Vec<Vec<f64>> , Vec<f64>)>,
@@ -111,13 +112,13 @@ impl NeuronNetwork{
     pub (crate) fn new() -> Self{
         Self
         {   
-
-            cartx : 0.0,
+            data_var : Vec::new(),
+            /*cartx : 0.0,
             cart_velocity : 0.0,
 
             angle_velocity : 0.0,
             sin : 0.0,
-            cos : 0.0,
+            cos : 0.0,*/
             perceptron : Vec::new(),
             network_data : Vec::new(),
             incoming_data : Vec::new()
@@ -137,14 +138,18 @@ impl NeuronNetwork{
 
     }
     // 
-    pub (crate)fn get_variables(&mut self , cartx : f64 , cart_velocity: f64 , pole_angle : f64 , angle_velocity : f64){
-        self.cartx = cartx;
+    pub (crate)fn get_variables(&mut self , variables: Vec<f64>){
+        self.data_var.clear();
+        for var in variables{
+            self.data_var.push(var);
+        }
+/*        self.cartx = cartx;
         self.cart_velocity = cart_velocity;
         self.sin = pole_angle.sin();
         self.cos = pole_angle.cos();
 
 
-        self.angle_velocity = angle_velocity;
+        self.angle_velocity = angle_velocity;*/
     }
     pub(crate) fn normalize_values(&mut self){
         self.cartx = (self.cartx - 750.0)/750.0;
@@ -152,12 +157,8 @@ impl NeuronNetwork{
         self.angle_velocity = self.angle_velocity/10.0;
     }
     pub (crate)fn set_data_vector(&mut self){
-        self.incoming_data.clear();
-        self.incoming_data.push(self.cartx);
-        self.incoming_data.push(self.cart_velocity);
-        self.incoming_data.push(self.sin);
-        self.incoming_data.push(self.cos);
-        self.incoming_data.push(self.angle_velocity);
+        self.incoming_data = self.data_var.clone();
+
 
     }
     pub (crate)fn calculate_action(&mut self) ->f64{
