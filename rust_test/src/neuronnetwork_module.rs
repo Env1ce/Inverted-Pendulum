@@ -97,7 +97,9 @@ pub(crate) struct NeuronNetwork{
     cartx          : f64,
     cart_velocity  : f64,
 
-    angle          : f64,
+
+    sin            : f64,
+    cos            : f64,
     angle_velocity : f64,
     // Setting neuron weights
     perceptron : Vec<Layer>,
@@ -112,13 +114,16 @@ impl NeuronNetwork{
 
             cartx : 0.0,
             cart_velocity : 0.0,
-            angle : 0.0,
+
             angle_velocity : 0.0,
+            sin : 0.0,
+            cos : 0.0,
             perceptron : Vec::new(),
             network_data : Vec::new(),
             incoming_data : Vec::new()
         }
     }
+    // Inizialization of 1 cart network not whole N carts
     pub (crate)fn init_network(&mut self , network_data : Vec<(Vec<Vec<f64>> , Vec<f64>)>){
         self.perceptron.clear();
         self.network_data.clear();
@@ -131,16 +136,18 @@ impl NeuronNetwork{
         }
 
     }
-
+    // 
     pub (crate)fn get_variables(&mut self , cartx : f64 , cart_velocity: f64 , pole_angle : f64 , angle_velocity : f64){
         self.cartx = cartx;
         self.cart_velocity = cart_velocity;
-        self.angle = pole_angle;
+        self.sin = pole_angle.sin();
+        self.cos = pole_angle.cos();
+
+
         self.angle_velocity = angle_velocity;
     }
     pub(crate) fn normalize_values(&mut self){
         self.cartx = (self.cartx - 750.0)/750.0;
-        self.angle = ((self.angle + std::f64::consts::PI).rem_euclid((2.0 * std::f64::consts::PI))-std::f64::consts::PI)/std::f64::consts::PI;
         self.cart_velocity = self.cart_velocity/300.0;
         self.angle_velocity = self.angle_velocity/10.0;
     }
@@ -148,7 +155,8 @@ impl NeuronNetwork{
         self.incoming_data.clear();
         self.incoming_data.push(self.cartx);
         self.incoming_data.push(self.cart_velocity);
-        self.incoming_data.push(self.angle);
+        self.incoming_data.push(self.sin);
+        self.incoming_data.push(self.cos);
         self.incoming_data.push(self.angle_velocity);
 
     }
@@ -160,9 +168,9 @@ impl NeuronNetwork{
         }
         return data[0];
     }
-    pub(crate)fn return_network_data (&self) -> Vec<(Vec<Vec<f64>>, Vec<f64>)>{
+    pub(crate) fn return_network_data(&self) -> (Vec<Vec<Vec<f64>>>, Vec<Vec<f64>>){
 
-        return self.network_data.clone();
+        return self.network_data.iter().cloned().unzip();
     }
 
 }

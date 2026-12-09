@@ -242,7 +242,7 @@ impl Simulation{
     }
     
 
-    pub(crate) fn find_best_unit(&mut self) -> (Vec<Vec<f64>>, Vec<f64>){
+    pub(crate) fn find_best_unit(&mut self) -> (Vec<Vec<Vec<f64>>>, Vec<Vec<f64>>){
         let mut best_unit_score = f64::NEG_INFINITY;
         let mut best_unit: Option<&Unit> = None;
 
@@ -257,16 +257,16 @@ impl Simulation{
 
         let unit = best_unit.expect("Generation is empty");
 
-        return (unit.nn.return_network_data());
+        return unit.nn.return_network_data();
 
         
     }
-    fn create_simulation(&mut self , units_quantity: i32 ,weights_set : Vec<Vec<f64>> , bias : Vec<f64> , start_angle: f64){
+    fn create_simulation(&mut self , units_quantity: i32 ,weights_set : Vec<Vec<Vec<f64>>> , bias : Vec<Vec<f64>> , start_angle: f64){
         self.units = Vec::with_capacity(10_000);
         let mut unit = Unit::new();
         let weights_new =  weights_set.clone();
         let bias_new = bias.clone();
-        unit.nn.init_network(weights_new , bias_new);
+        unit.nn.init_network(weights_new.into_iter().zip(bias_new).collect());
         unit.cart.set_default();
         unit.pole.set_default(&unit.cart);
         unit.pole.angle = start_angle.to_radians();
@@ -278,13 +278,17 @@ impl Simulation{
             let mut bias_new = bias.clone();
             for weights in weights_new.iter_mut(){
                 for weight in weights{
-                    *weight += rng.random_range(-1.0..=1.0);
+                    for weight2 in weight{
+                        *weight2 += rng.random_range(-1.0..=1.0);
+                    }
                 }
             }
-            for b in bias_new.iter_mut(){
-                *b += rng.random_range(-1.0..=1.0)
+            for b_list in bias_new.iter_mut(){
+                for b in b_list.iter_mut(){
+                    *b += rng.random_range(-1.0..=1.0)
+                }
             }
-            unit.nn.init_network(weights_new , bias_new);
+            unit.nn.init_network(weights_new.into_iter().zip(bias_new).collect());
             unit.cart.set_default();
             unit.pole.set_default(&unit.cart);
             unit.pole.angle = start_angle.to_radians();
@@ -354,7 +358,7 @@ impl Simulation{
     }
 
 
-    pub(crate)fn reset_simulation(&mut self) -> (Vec<Vec<f64>>, Vec<f64>){
+    pub(crate)fn reset_simulation(&mut self) -> (Vec<Vec<Vec<f64>>>, Vec<Vec<f64>>){
         let best_unit =self.find_best_unit();
         for unit in self.units.iter_mut(){
             unit.cart.set_default();

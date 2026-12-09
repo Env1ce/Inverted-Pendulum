@@ -73,18 +73,21 @@ if __name__ == "__main__":
     # Inicialization Systems
     world = Environment()
     simulation = Simulation()
-    def CreateRandomSimulation(start_angle : float = 180.0):
-        simulation.create_simulation(units_quantity ,
-                                    [
-                                        [random.uniform(-10.0 , 10.0), random.uniform(-10.0 , 10.0), random.uniform(-10.0 , 10.0), random.uniform(-10.0 , 10.0)],
-                                        [random.uniform(-10.0 , 10.0), random.uniform(-10.0 , 10.0), random.uniform(-10.0 , 10.0), random.uniform(-10.0 , 10.0)],
-                                        [random.uniform(-10.0 , 10.0), random.uniform(-10.0 , 10.0), random.uniform(-10.0 , 10.0), random.uniform(-10.0 , 10.0)],
-                                        [random.uniform(-10.0 , 10.0), random.uniform(-10.0 , 10.0), random.uniform(-10.0 , 10.0), random.uniform(-10.0 , 10.0)],
+    def CreateRandomSimulation(start_angle : float = 180.0 , architecture : list = [5 ,4 , 3, 1]):
+        perceptron = []# putting neurons here
 
-                                    ],
-                                    [random.uniform(-10.0 , 10.0), random.uniform(-10.0 , 10.0), random.uniform(-10.0 , 10.0), random.uniform(-10.0 , 10.0)],
-                                    start_angle
-                                    )
+        for inputs, neurons in zip(architecture, architecture[1:]):
+            layer = []
+            for neuron_ in range(neurons):
+                neuron = [] , random.uniform(-1.0 , 1.0)
+                for inputs_ in range(inputs):
+                    neuron[0].append(random.uniform(-10.0 , 10.0))
+                layer.append(neuron)
+        simulation.create_simulation(
+            units_quantity ,
+            *perceptron,
+            start_angle
+        )
     def LoadLastSimulation():
         #CreateRandomSimulation(5.0)
         lg =  slg.LoadLastGen()
