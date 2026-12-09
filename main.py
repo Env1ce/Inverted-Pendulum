@@ -74,25 +74,34 @@ if __name__ == "__main__":
     world = Environment()
     simulation = Simulation()
     def CreateRandomSimulation(start_angle : float = 180.0 , architecture : list = [5 ,4 , 3, 1]):
-        perceptron = []# putting neurons here
-
+        weights_box = []# putting neurons here
+        bias_box = []
         for inputs, neurons in zip(architecture, architecture[1:]):
             layer = []
+            bias = []
             for neuron_ in range(neurons):
-                neuron = [] , random.uniform(-1.0 , 1.0)
+                weights = []
                 for inputs_ in range(inputs):
-                    neuron[0].append(random.uniform(-10.0 , 10.0))
-                layer.append(neuron)
+                    weights.append(random.uniform(-10.0 , 10.0))
+                bias.append(random.uniform(-1.0 , 1.0))
+                layer.append(weights)
+            weights_box.append(layer)
+            bias_box.append(bias)
+        
         simulation.create_simulation(
             units_quantity ,
-            *perceptron,
+            weights_box,
+            bias_box,
             start_angle
         )
     def LoadLastSimulation():
         #CreateRandomSimulation(5.0)
         lg =  slg.LoadLastGen()
         simulation.create_simulation(units_quantity ,lg["weights"] , lg["bias"] , 180)
-    LoadLastSimulation()
+    if devcon.brandnewsim.value:
+        CreateRandomSimulation()
+    else:
+        LoadLastSimulation()
     buffer = np.zeros((units_quantity, 3), dtype=np.float64)
 
 

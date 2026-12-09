@@ -14,6 +14,7 @@ class DeveloperConsole:
         self.render_range = multiprocessing.Array("i", [0, 100])
         self.brandnewsim = multiprocessing.Value("b" , False)
         self.render = multiprocessing.Value("b" , True)
+        
         self.HelpTextPATH = "hf/help_console.txt"
 
     def ShowConsole(self):
@@ -28,12 +29,12 @@ class DeveloperConsole:
             inp = input(">>> ")
             if inp == "start_simulation":
                 self.startsimulation.value = True
-                print("Simulation starting in 3...\nSimulation starting in 2...\nSimulation starting in 1...")
+                #print("Simulation starting in 3...\nSimulation starting in 2...\nSimulation starting in 1...")
             elif inp == "quit":
                 self.quit_com.value = True
                 running = False
             elif inp == "help":
-                textfile = open(self.HelpTextPATH , "r")
+                textfile = open(self.HelpTextPATH, encoding = 'utf-8', mode = 'r')
                 text = textfile.read()
                 print(text)
                 textfile.close()

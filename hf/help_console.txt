@@ -1,6 +1,15 @@
->>> quit - exit
->>> pause - allows to stop simulation
->>> continue - allows to continue simulation if its paused
->>> brandnewsim - allows to start brand new simulation with random weights and bias`es
->>> set - allows to set render range and population
->>> nextgen - allows to skip timer for NN education
+
+
+>>> start_simulation	    Разрешает основному процессу начать инициализацию и симуляцию.
+>>> pause               	Приостанавливает вызовы step(buffer), отрисовка продолжает выполняться.
+>>> continue              	Возобновляет шаги.
+>>> quit            	    Устанавливает флаг завершения и закрывает цикл консоли.
+>>> set --render true	    Включает графику до старта.
+>>> set --render false	    Отключает графику до старта.
+>>> set --renderrange 0 100	Задаёт срез агентов, правая граница исключается.
+>>> brandnewsim	            Создаёт случайную популяцию и обнуляет счётчик шагов.
+>>> nextgen	                Печатает сообщение, смена поколения к команде пока не подключена.
+>>> set --population 1000	Меняет обычное поле процесса консоли. Основной процесс продолжает использовать 10 000.
+>>> show --best	            Устанавливает флаг, который основной цикл пока не обрабатывает.
+>>> cameranext 1	        Печатает сообщение, переключение камеры не подключено.
+>>> set --rules         	Пустая ветка обработчика.
