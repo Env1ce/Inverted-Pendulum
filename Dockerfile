@@ -18,7 +18,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libgl1 libgl1-mesa-dri libglu1-mesa libglfw3 libegl1 libasound2 \
     libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 \
     libxcb-keysyms1 libxcb-render-util0 libxcb-xinerama0 libxcb-xkb1 \
-    libdbus-1-3 libfontconfig1 fonts-dejavu-core \
+    libdbus-1-3 libfontconfig1 fonts-dejavu-core xfonts-base \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=builder /wheels /wheels
 RUN python -m pip install --no-cache-dir numpy pygame-ce glfw PyOpenGL Pillow matplotlib PyQt6 /wheels/*.whl && rm -rf /wheels
@@ -29,7 +29,7 @@ COPY --chown=pendulum:pendulum textures ./textures
 COPY --chown=pendulum:pendulum hf ./hf
 COPY --chown=pendulum:pendulum saves/lastgen.lg saves/gen_1360.gen ./saves/
 COPY --chown=pendulum:pendulum docker/smoke_test.py docker/start.sh ./docker/
-RUN chown pendulum:pendulum /app && chmod +x docker/start.sh
+RUN chown -R pendulum:pendulum /app && chmod +x docker/start.sh
 USER pendulum
 RUN python docker/smoke_test.py
 EXPOSE 6080
