@@ -1,0 +1,53 @@
+name: Build Windows EXE
+on:
+  push:
+    branches: [release/windows-demo]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          architecture: x64
+      - name: Install build tools
+        run: python -m pip install maturin numpy pygame-ce pyinstaller
+      - name: Build native simulation
+        run: |
+          maturin build --manifest-path rust_test/Cargo.toml --release --locked --interpreter python --out wheels
+          $wheel = (Get-ChildItem wheels/*.whl | Select-Object -First 1).FullName
+          python -m pip install $wheel
+      - name: Test source
+        run: |
+          $env:SDL_VIDEODRIVER = 'dummy'
+          $env:SDL_AUDIODRIVER = 'dummy'
+          python windows_demo.py --self-test
+      - name: Package single executable
+        run: |
+          python -m PyInstaller --noconfirm --clean --onefile --windowed --name InvertedPendulum --add-data "saves/gen_1360.gen;saves" windows_demo.py
+      - name: Test packaged executable
+        run: |
+          $env:SDL_VIDEODRIVER = 'dummy'
+          $env:SDL_AUDIODRIVER = 'dummy'
+          $p = Start-Process -FilePath (Resolve-Path dist/InvertedPendulum.exe) -ArgumentList '--self-test' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "EXE smoke test failed: $($p.ExitCode)" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: InvertedPendulum-Windows-x64
+          path: dist/InvertedPendulum.exe
+      - name: Publish Windows demo release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view v0.1.0-windows-demo *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create v0.1.0-windows-demo --target "$env:GITHUB_SHA" --title "Inverted Pendulum - Windows Demo" --notes-file WINDOWS.md dist/InvertedPendulum.exe
+          } else {
+            gh release upload v0.1.0-windows-demo dist/InvertedPendulum.exe --clobber
+          }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
