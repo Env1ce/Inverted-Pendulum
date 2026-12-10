@@ -1,0 +1,9 @@
+.git
+**/.venv
+**/__pycache__
+**/target
+.vscode
+saves/*
+!saves/lastgen.lg
+!saves/gen_1360.gen
+*.log

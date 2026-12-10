@@ -1,6 +1,7 @@
 
 import sys, os
-import win32api, win32con, win32console
+if os.name == "nt":
+    import win32console
 import multiprocessing
 class DeveloperConsole:
     def __init__(self):
@@ -24,15 +25,20 @@ class DeveloperConsole:
         self.HelpTextPATH = "hf/help_console.txt"
 
     def ShowConsole(self):
-        win32console.FreeConsole()
-        win32console.AllocConsole()
-        sys.stdout = open("CONOUT$", "w")
-        sys.stderr = open("CONOUT$", "w")
-        sys.stdin = open("CONIN$", "r")
+        if os.name == "nt":
+            win32console.FreeConsole()
+            win32console.AllocConsole()
+            sys.stdout = open("CONOUT$", "w")
+            sys.stderr = open("CONOUT$", "w")
+            sys.stdin = open("CONIN$", "r")
         print("Inverted Pendelum console. Ver 1.0\nTo start simulation enter 'start_simulation'.\nBefore start you can change simulation parametrs.")
         running = True
         while running:
-            inp = input(">>> ")
+            try:
+                inp = input(">>> ")
+            except EOFError:
+                self.quit_com.value = True
+                break
             if inp == "start_simulation":
                 self.startsimulation.value = True
                 #print("Simulation starting in 3...\nSimulation starting in 2...\nSimulation starting in 1...")

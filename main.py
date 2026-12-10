@@ -4,7 +4,8 @@ from OpenGL.GL import *
 import sys
 import numpy as np
 import random
-import win32api, win32con, win32console
+import os
+import threading
 import multiprocessing
 from gen_saver import SaveLoadGen
 from console_module import DeveloperConsole
@@ -16,7 +17,12 @@ from render_module import Render
 from training_logger import save_generation
 if __name__ == "__main__":
     devcon = DeveloperConsole()
-    p = multiprocessing.Process(target=devcon.ShowConsole)
+    if os.name == "nt":
+        p = multiprocessing.Process(target=devcon.ShowConsole)
+    else:
+        p = threading.Thread(target=devcon.ShowConsole, daemon=True)
+    if os.environ.get("PENDULUM_AUTOSTART") == "1":
+        devcon.startsimulation.value = True
     p.start()
     while not devcon.startsimulation.value:
 
@@ -131,8 +137,9 @@ if __name__ == "__main__":
     while running:
         if devcon.render.value:
             glfw.poll_events()
-        if devcon.quit_com.value:
+        if devcon.quit_com.value or (devcon.render.value and glfw.window_should_close(screen)):
             running = False
+            break
         if devcon.brandnewsim.value:
             CreateRandomSimulation()
             simulation.reset_simulation()

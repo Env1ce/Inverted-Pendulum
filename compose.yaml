@@ -1,0 +1,7 @@
+services:
+  pendulum:
+    build: .
+    image: inverted-pendulum-demo:0.1.0
+    ports:
+      - "127.0.0.1:6080:6080"
+    init: true
