@@ -1,32 +1,27 @@
-# Inverted Pendulum — Windows presentation
+# Inverted Pendulum — Windows presentation with console
 
-Download InvertedPendulum.exe from the Windows demo release and launch it on
-64-bit Windows. Docker, Python and Rust installations are not required.
-The EXE is unsigned. Windows may display a reputation warning.
+Run InvertedPendulum.exe on Windows x64. No Docker, Python or Rust installation needed.
+The console and graphical window open together; type start_simulation or press Space.
+The EXE is unsigned and may trigger a Windows reputation warning.
 
-The separate Pygame front end runs the original Rust simulation, physics,
-neural network, mutation and scoring code. It starts with the bundled
-generation 1360 and 10,000 agents, displaying the first 100. The first agent
-uses the loaded controller without mutation; the rest are mutated copies.
+The Pygame front end uses the original Rust physics, scoring, mutation and network.
+Default fallback is generation 1360. It is NOT confirmed to be the successful controller
+seen on Dec 9 at 19:52. That later local save is not in the repository. The release
+includes a balance-report.json from the native simulation testing available saved
+controllers individually for 18001 steps, without random mutations.
 
-- L: load a compatible .gen or .json file from any directory (5-4-3-1).
-- S: save the current best controller to a chosen file.
-- Space: pause/resume.
-- R: restart from the loaded seed.
-- N: select the best controller and start the next generation.
-- F: toggle faster simulation.
-- Esc: exit.
+To use the actual trained generation:
+- Put the EXE beside your existing saves directory. It will honor a compatible lastgen.lg.
+- Or press L, select your own gen_*.gen file from any location.
+- Or use console command loadgen 1370 (example only), or loadgen with a full path.
+- Or launch InvertedPendulum.exe --generation "C:\\path\\to\\gen_1370.gen".
+- Use set --population 1 to replay the exact saved controller alone without mutation.
 
-Automatic evolution occurs after 18,001 steps. No automatic files are written;
-your original saves are not changed unless you explicitly choose to overwrite.
-Old incompatible flat-weight saves are rejected. Pickle loading rejects globals
-and accepts only generation data; use your own trusted files.
-
-For a slower computer, launch from PowerShell:
-```powershell
-.\InvertedPendulum.exe --population 1000
-```
-
-The CI build tests the original Rust extension, generation loading, evolution,
-and the packaged EXE with SDL's dummy video driver. This is not a test on
-your specific graphics hardware.
+Commands: start_simulation, pause, continue, loadgen [number or path], listgen,
+savegen [new path], restart, nextgen, set --population N, set --renderrange A B,
+show --best, show --all, show --statistics, get --fps, fast, brandnewsim, help, quit.
+Keys: L load, S save, Space pause, R restart, N next, F fast, B best, A all, Esc exit.
+The best current agent is included in the display even outside the selected range.
+Gold is the unchanged seed; pink is the current best mutant.
+No files are saved automatically. Old incompatible flat-weight saves are rejected.
+The original console commands for external analyzer and headless render are not included.

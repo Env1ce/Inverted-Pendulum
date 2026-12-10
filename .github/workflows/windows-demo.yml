@@ -27,9 +27,11 @@ jobs:
           $env:SDL_VIDEODRIVER = 'dummy'
           $env:SDL_AUDIODRIVER = 'dummy'
           python windows_demo.py --self-test
+      - name: Measure actual seed balance
+        run: python windows_demo.py --benchmark balance-report.json
       - name: Package single executable
         run: |
-          python -m PyInstaller --noconfirm --clean --onefile --windowed --name InvertedPendulum --add-data "saves/gen_1360.gen;saves" windows_demo.py
+          python -m PyInstaller --noconfirm --clean --onefile --console --name InvertedPendulum --add-data "saves/gen_134*.gen;saves" --add-data "saves/gen_135*.gen;saves" --add-data "saves/gen_1360.gen;saves" windows_demo.py
       - name: Test packaged executable
         run: |
           $env:SDL_VIDEODRIVER = 'dummy'
@@ -39,15 +41,17 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: InvertedPendulum-Windows-x64
-          path: dist/InvertedPendulum.exe
+          path: |
+            dist/InvertedPendulum.exe
+            balance-report.json
       - name: Publish Windows demo release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view v0.1.0-windows-demo *> $null
+          gh release view v0.2.0-windows-demo *> $null
           if ($LASTEXITCODE -ne 0) {
-            gh release create v0.1.0-windows-demo --target "$env:GITHUB_SHA" --title "Inverted Pendulum - Windows Demo" --notes-file WINDOWS.md dist/InvertedPendulum.exe
+            gh release create v0.2.0-windows-demo --target "$env:GITHUB_SHA" --title "Inverted Pendulum - Windows Demo" --notes-file WINDOWS.md dist/InvertedPendulum.exe balance-report.json
           } else {
-            gh release upload v0.1.0-windows-demo dist/InvertedPendulum.exe --clobber
+            gh release upload v0.2.0-windows-demo dist/InvertedPendulum.exe balance-report.json --clobber
           }
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
